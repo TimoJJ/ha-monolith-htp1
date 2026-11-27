@@ -19,13 +19,13 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
 class Htp1ClippingSensor(BinarySensorEntity):
     """On when an output clipped, and for CLIP_HOLD_S seconds after it.
 
-    Disabled by default: while it is enabled and the unit is on, the
-    integration reads the unit's meter feed (see peak.py).
+    Enabled by default: while it is enabled and the unit is on, the
+    integration reads the unit's meter feed (see peak.py). It changes only
+    when a clip starts or ends, so it adds little to the recorder.
     """
 
     _attr_has_entity_name = True
     _attr_should_poll = False
-    _attr_entity_registry_enabled_default = False
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
     _attr_name = "Clipping"
     _attr_icon = "mdi:waveform"
