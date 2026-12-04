@@ -1,10 +1,21 @@
 ## Home Assistant integration for the Monoprice Monolith HTP-1
 
-This repo provides [Home
-Assistant](https://www.home-assistant.io/) integration for the [Monoprice
-HTP-1](https://www.monoprice.com/product?p_id=37887) home theater processor.
+Control and monitor a [Monoprice HTP-1](https://www.monoprice.com/product?p_id=37887) home theater processor from [Home Assistant](https://www.home-assistant.io/). The integration talks to the HTP-1 over the local network and follows its state live; no cloud service is needed.
 
+Full functionality needs HTP-1 firmware 2.2.1 or later.
 
+**What you get**
+
+- **Media player:** power, volume (as a percentage), mute, input and upmix (sound mode).
+- **Sound:** volume in dB as on the HTP-1, upmix modes with AuroMatic preset and strength, Auro high sides, night mode, dialnorm, dialog enhance, loudness (curve and calibration), bass and treble tone controls, lipsync delay and channel trims.
+- **Dirac Live:** calibration slot by name and filter type, Dirac on / bypass / off, and the filter type of the selected slot.
+- **Bass EQ (BEQ):** search the BEQ catalogue and load or clear bass correction filters.
+- **Seat Shaker and Mix Out:** mute, trim and preset of the Seat Shaker; Mix Out volume, power-on volume and mute.
+- **Amp triggers 1–4** with the real output state.
+- **Peak level and clipping** of the outputs.
+- **Status:** input and output audio format, video resolution and HDR, speaker layout.
+
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (Home Assistant 2026.11 or later)
@@ -29,13 +40,15 @@ HTP-1](https://www.monoprice.com/product?p_id=37887) home theater processor.
 3. Restart Home Assistant.
 4. Go to **Settings → Devices & Services → Add Integration**, search for "Monoprice", and enter your HTP-1's IP address.
 
-After the integration is added, the entities appear and update in about 10-15 seconds.
-
 ## Updating
 
 **Via Marketplace or HACS:** an update notification is shown when a new version is released. Install the update, then restart Home Assistant.
 
 **Manual:** Delete the contents of `custom_components/monoprice_htp1`, unzip the new `monoprice_htp1.zip` into it, and restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
+
+After the integration is added, the entities appear in about 10-15 seconds.
 
 ## Bass EQ (BEQ)
 
