@@ -107,17 +107,27 @@ class Htp1:
             await self._disconnect()
             raise ConnectionException from err
 
+        # Keep a local reference: the receive loop clears self._websocket if the
+        # unit drops the socket right away (it does so while it is starting up).
+        websocket = self._websocket
+
         # start receive loop
         self._receive_task = asyncio.create_task(self._receive())
 
         # request initial state
-        await self._websocket.send_str("getmso")
         try:
+            await websocket.send_str("getmso")
             async with asyncio.timeout(self.MSO_WAIT_TIMEOUT):
                 await self._state_ready.wait()
+        except asyncio.CancelledError:
+            raise
         except TimeoutError as err:
             await self._disconnect()
             raise ConnectionException("timeout waiting for initial state") from err
+        except (aiohttp.ClientError, OSError, RuntimeError) as err:
+            # e.g. ClientConnectionResetError: the socket closed before getmso was sent
+            await self._disconnect()
+            raise ConnectionException(f"connection closed during setup: {err!r}") from err
 
         await self._notify("#connection")
 
@@ -143,7 +153,7 @@ class Htp1:
     #
 
     async def try_connect(self):
-        if self._try_connect_task:
+        if self._try_connect_task is not None and not self._try_connect_task.done():
             return  # already running
         self._try_connect_task = asyncio.create_task(self._try_connect_loop())
 
@@ -155,9 +165,18 @@ class Htp1:
             while self._trying_to_connect:
                 try:
                     await self.connect()
+                    self.log.info("Connection to the HTP-1 at %s restored", self.host)
                     return
-                except ConnectionException:
-                    pass
+                except asyncio.CancelledError:
+                    raise
+                except ConnectionException as err:
+                    self.log.debug("connect failed: %r", err)
+                except Exception:
+                    # Never let the loop die while the integration is running:
+                    # nothing else would start it again.
+                    self.log.exception("Unexpected error while reconnecting to the HTP-1; retrying")
+                    with suppress(Exception):
+                        await self._disconnect()
 
                 # interruptible sleep
                 remaining = delay
@@ -224,6 +243,7 @@ class Htp1:
                     self.log.exception("handler failed")
 
         finally:
+            was_connected = self._state_ready.is_set()
             # Clear state to avoid exposing stale values after disconnect.
             self._state = None
             self._state_ready.clear()
@@ -232,7 +252,9 @@ class Htp1:
 
             # Schedule reconnect unless HA shutting down.
             if not self._ha_stopping:
-                asyncio.create_task(self.try_connect())
+                if was_connected:
+                    self.log.info("Connection to the HTP-1 at %s lost; reconnecting", self.host)
+                await self.try_connect()
 
             await self._notify("#connection")
 
