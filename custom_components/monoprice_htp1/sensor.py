@@ -249,7 +249,7 @@ SENSOR_DEFINITIONS = [
     },
     {
         "key": "lipsync_delay",
-        "name": "Lipsync Delay",
+        "name": "Input Delay",
         "path": "/cal/lipsync",
         "value_fn": lambda htp1: htp1.lipsync_delay,
         "native_unit_of_measurement": "ms",

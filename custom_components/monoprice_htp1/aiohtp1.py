@@ -1123,9 +1123,24 @@ class Htp1:
 
     @lipsync_delay.setter
     def lipsync_delay(self, value):
+        """Set the delay of the active input, as the WebUI does.
+
+        The unit has one live delay (/cal/lipsync); each input keeps its own
+        (/inputs/<id>/delay), which Node-RED copies to the live delay when the
+        input becomes active. Writing both keeps the change when the input is
+        switched and shows it on the input's page of the WebUI.
+        """
         if self._tx is None:
             raise AioHtp1Exception("no transaction in progress")
         self._tx["/cal/lipsync"] = value
+        input_id = self._state.get("input") if self._state else None
+        inputs = self._state.get("inputs") if self._state else None
+        if (
+            isinstance(inputs, dict)
+            and isinstance(inputs.get(input_id), dict)
+            and "delay" in inputs[input_id]
+        ):
+            self._tx[f"/inputs/{input_id}/delay"] = value
 
     @property
     def display_brightness(self):

@@ -115,7 +115,7 @@ NUMBER_DEFINITIONS = [
     },
     {
         "key": "lipsync_delay",
-        "name": "Lipsync Delay",
+        "name": "Input Delay",
         "path": "/cal/lipsync",
         "min": 0,
         "max": 340,
