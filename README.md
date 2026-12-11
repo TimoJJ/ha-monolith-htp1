@@ -69,10 +69,6 @@ Peak Level and Peak Channel can change every 2 s while audio plays and add many 
 
 ![Screenshot 3](assets/pic3.png)  ![Screenshot 4](assets/pic4.png)
 
-<br>
-
-![Screenshot 5](assets/pic5.png)
-
 
 ## Credits
 
