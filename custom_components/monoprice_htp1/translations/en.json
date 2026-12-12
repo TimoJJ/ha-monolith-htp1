@@ -3,12 +3,16 @@
     "abort": {
       "already_configured": "Device is already configured",
       "reconfigure_successful": "Re-configuration was successful",
-      "wrong_device": "The device at this address is not the HTP-1 that was set up earlier"
+      "wrong_device": "The device at this address is not the HTP-1 that was set up earlier",
+      "cannot_connect": "Failed to connect to device",
+      "unknown": "Unexpected error",
+      "not_ipv4_address": "Only IPv4 addresses are supported"
     },
     "error": {
       "cannot_connect": "Failed to connect to device",
       "unknown": "Unexpected error"
     },
+    "flow_title": "{name}",
     "step": {
       "user": {
         "data": {
@@ -19,6 +23,9 @@
         "data": {
           "host": "HTP-1 IP address"
         }
+      },
+      "zeroconf_confirm": {
+        "description": "Do you want to add {name} ({host})?"
       }
     }
   },

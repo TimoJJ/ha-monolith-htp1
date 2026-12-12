@@ -22,7 +22,7 @@ Full functionality needs HTP-1 firmware 2.2.1 or later.
 
 1. In Home Assistant, go to **Settings → Marketplace**. The first time, read the notice and accept it.
 2. Search for "Monoprice HTP-1" and select **Install**.
-3. Follow the setup flow and enter your HTP-1's IP address.
+3. Follow the setup flow and enter your HTP-1's IP address, or add the unit from **Settings → Devices & Services**, where Home Assistant shows it as discovered.
 
 ### HACS (Home Assistant 2026.10 or earlier)
 
@@ -31,14 +31,14 @@ Full functionality needs HTP-1 firmware 2.2.1 or later.
 1. Make sure [HACS](https://hacs.xyz/) is installed in your Home Assistant instance.
 2. In Home Assistant, open **HACS**, search for "Monoprice HTP-1" and click **Download**.
 3. Restart Home Assistant.
-4. Go to **Settings → Devices & Services → Add Integration**, search for "Monoprice", and follow the config flow, entering your HTP-1's IP address.
+4. Go to **Settings → Devices & Services**. Add the HTP-1 shown as discovered, or select **Add Integration**, search for "Monoprice", and enter your HTP-1's IP address.
 
 ### Manual installation (alternative)
 
 1. Download `monoprice_htp1.zip` from the [latest release](https://github.com/TimoJJ/ha-monolith-htp1/releases/latest).
 2. Create the folder `custom_components/monoprice_htp1` under your Home Assistant configuration directory and unzip the file into it.
 3. Restart Home Assistant.
-4. Go to **Settings → Devices & Services → Add Integration**, search for "Monoprice", and enter your HTP-1's IP address.
+4. Go to **Settings → Devices & Services**. Add the HTP-1 shown as discovered, or select **Add Integration**, search for "Monoprice", and enter your HTP-1's IP address.
 
 ## Updating
 

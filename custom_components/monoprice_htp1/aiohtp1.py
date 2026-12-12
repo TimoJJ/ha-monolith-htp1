@@ -459,6 +459,16 @@ class Htp1:
         return versions.get("SerialNumber")
 
     @property
+    def unit_name(self):
+        """The name the owner gave the unit (/unitname), or None."""
+        if not self._state:
+            return None
+        name = self._state.get("unitname")
+        if not isinstance(name, str) or not name.strip():
+            return None
+        return name.strip()
+
+    @property
     def cal_vph(self):
         if not self._state:
             return None

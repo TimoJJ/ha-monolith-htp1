@@ -1,5 +1,6 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "data": {
@@ -10,6 +11,9 @@
         "data": {
           "host": "[%key:common::config_flow::data::host%]"
         }
+      },
+      "zeroconf_confirm": {
+        "description": "Do you want to add {name} ({host})?"
       }
     },
     "error": {
@@ -19,7 +23,10 @@
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
       "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
-      "wrong_device": "The device at this address is not the HTP-1 that was set up earlier"
+      "wrong_device": "The device at this address is not the HTP-1 that was set up earlier",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]",
+      "not_ipv4_address": "Only IPv4 addresses are supported"
     }
   },
   "services": {
