@@ -543,6 +543,50 @@ class Htp1:
             return None
         return slot.get("filterType") or "Dirac Live"
 
+    # Paths whose changes can alter a channel's total delay (see total_delay).
+    @classmethod
+    def total_delay_paths(cls, channel: str) -> tuple[str, ...]:
+        return cls.CAL_SLOT_PATHS + (
+            "/cal", "/cal/diracactive", "/cal/currentLayout", "/cal/availableFilterLayouts",
+        ) + tuple(
+            f"/cal/slots/{i}{sub}"
+            for i in range(cls.CAL_SLOT_COUNT)
+            for sub in ("/checksum", "/channels", f"/channels/{channel}",
+                        f"/channels/{channel}/delay", f"/channels/{channel}/caldelay")
+        )
+
+    def total_delay(self, channel: str) -> float | None:
+        """Dirac delay plus user delay of `channel` in the selected slot, in ms.
+
+        As the WebUI's Calibration page (getTotalDelay/getCalDelay): the Dirac part
+        counts as 0 while Dirac is off or the slot has no filter for the current
+        speaker layout (useMso.js diracNoFilter)."""
+        slot = self._current_cal_slot()
+        if slot is None:
+            return None
+        channels = slot.get("channels")
+        chan = channels.get(channel) if isinstance(channels, dict) else None
+        if not isinstance(chan, dict):
+            return None
+        user = chan.get("delay")
+        if isinstance(user, bool) or not isinstance(user, (int, float)):
+            return None
+
+        cal = self._state.get("cal") or {}
+        layouts = cal.get("availableFilterLayouts")
+        no_filter = (
+            slot.get("valid") is False
+            or slot.get("checksum") == 31802
+            or not isinstance(layouts, list)
+            or cal.get("currentLayout") not in layouts
+        )
+        dirac = 0
+        if cal.get("diracactive") != "off" and not no_filter:
+            dirac = chan.get("caldelay")
+            if isinstance(dirac, bool) or not isinstance(dirac, (int, float)):
+                return None
+        return round(dirac + user, 3)
+
     @property
     def cal_slot_count(self) -> int:
         """Number of slots the unit offers (/cal/num_dirac_slots: 6, or 3 on some units)."""

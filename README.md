@@ -8,7 +8,7 @@ Full functionality needs HTP-1 firmware 2.2.1 or later.
 
 - **Media player:** power, volume (as a percentage), mute, input and upmix (sound mode).
 - **Sound:** volume in dB as on the HTP-1, upmix modes with AuroMatic preset and strength, Auro high sides, night mode, dialnorm, dialog enhance, loudness (curve and calibration), bass and treble tone controls, input delay (lipsync) and channel trims.
-- **Dirac Live:** calibration slot by name and filter type, Dirac on / bypass / off, and the filter type of the selected slot.
+- **Dirac Live:** calibration slot by name and filter type, Dirac on / bypass / off, the filter type of the selected slot, and the total delay of each channel (Dirac Live plus user delay, disabled by default).
 - **Bass EQ (BEQ):** search the BEQ catalogue and load or clear bass correction filters.
 - **Seat Shaker and Mix Out:** mute, trim and preset of the Seat Shaker; Mix Out volume, power-on volume and mute.
 - **Amp triggers 1–4** with the real output state.

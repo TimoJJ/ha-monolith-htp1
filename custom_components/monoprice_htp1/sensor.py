@@ -646,6 +646,39 @@ SENSOR_DEFINITIONS = [
     },
 ]
 
+# Total delay per output channel: the Dirac delay plus the user delay of the
+# selected slot, as the WebUI's Calibration page shows it. Labels as the Trim
+# sensors; delays are per subwoofer, not LFE. Disabled by default.
+TOTAL_DELAY_CHANNELS = (
+    ("lf", "Left"), ("rf", "Right"), ("c", "Center"),
+    ("ls", "Left Surround"), ("rs", "Right Surround"),
+    ("lb", "Left Back"), ("rb", "Right Back"),
+    ("ltf", "Left Top Front"), ("rtf", "Right Top Front"),
+    ("ltm", "Left Top Middle"), ("rtm", "Right Top Middle"),
+    ("ltr", "Left Top Rear"), ("rtr", "Right Top Rear"),
+    ("lw", "Left Wide"), ("rw", "Right Wide"),
+    ("lfh", "Left Front Height"), ("rfh", "Right Front Height"),
+    ("lhb", "Left Height Back"), ("rhb", "Right Height Back"),
+    ("sub1", "Sub 1"), ("sub2", "Sub 2"), ("sub3", "Sub 3"), ("sub4", "Sub 4"), ("sub5", "Sub 5"),
+)
+
+SENSOR_DEFINITIONS += [
+    {
+        "key": f"total_delay_{code}",
+        "name": f"Total Delay {label}",
+        "path": "/cal/currentdiracslot",
+        "extra_paths": Htp1.total_delay_paths(code),
+        "value_fn": lambda htp1, code=code: htp1.total_delay(code),
+        "native_unit_of_measurement": "ms",
+        "suggested_display_precision": 1,
+        "device_class": SensorDeviceClass.DURATION,
+        "state_class": SensorStateClass.MEASUREMENT,
+        "icon": "mdi:timer-outline",
+        "entity_registry_enabled_default": False,
+    }
+    for code, label in TOTAL_DELAY_CHANNELS
+]
+
 
 async def async_setup_entry(hass, entry, async_add_entities):
     htp1 = hass.data[DOMAIN][entry.entry_id]
